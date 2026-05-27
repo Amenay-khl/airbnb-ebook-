@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#F7F2EC">
+<title>Livret d'Accueil · Chamrousse</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cream:#F7F2EC;--beige:#EDE6DC;--card:#FFF;--dark:#1C1C1C;--accent:#8B7355;--red:#E53935;--r:16px;--sh:0 2px 14px rgba(0,0,0,.07)}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--dark);max-width:480px;margin:0 auto;position:relative}
+img{display:block;max-width:100%}
+button{font-family:'Montserrat',sans-serif;cursor:pointer}
+/* PAGES */
+.page{position:absolute;inset:0;overflow-y:auto;background:var(--cream);transition:transform .36s cubic-bezier(.4,0,.2,1),opacity .36s;will-change:transform;transform:translateX(100%);opacity:0}
+.page.active{transform:translateX(0)!important;opacity:1!important}
+.page.prev{transform:translateX(-28%)!important;opacity:.45!important}
+/* COVER */
+#p-cover{transform:translateX(0);opacity:1}
+.cov-hero{width:100%;height:52vh;object-fit:cover;display:block;background:linear-gradient(135deg,#C8BFB2 0%,#A8957E 60%,#8B7864 100%)}
+.cov-body{padding:34px 26px 50px;text-align:center}
+.cov-title{font-family:'Dancing Script',cursive;font-size:3.5rem;line-height:1;margin-bottom:9px}
+.cov-sub{font-size:.74rem;letter-spacing:.36em;font-weight:700;margin-bottom:28px}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.lb{background:var(--card);border:2.5px solid transparent;border-radius:13px;padding:12px 8px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:var(--sh);transition:.2s}
+.lb em{font-style:normal;font-size:1.4rem}
+.lb span{font-size:.6rem;font-weight:700;letter-spacing:.13em;color:var(--dark)}
+.lb.on{border-color:var(--dark)}
+.cov-addr{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.66rem;letter-spacing:.09em;margin-bottom:26px}
+.enter-btn{background:var(--dark);color:#fff;border:none;border-radius:50px;padding:15px 44px;font-size:.74rem;font-weight:700;letter-spacing:.24em;transition:.2s}
+.enter-btn:active{opacity:.82;transform:scale(.97)}
+/* MENU */
+.mhero{position:relative;height:190px;overflow:hidden;background:linear-gradient(150deg,#3a5f8a,#1e3a5f)}
+.mhero-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.mhero-title{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35);margin-bottom:6px;text-align:center}
+.mhero-sub{font-size:.56rem;letter-spacing:.28em;font-weight:700;color:rgba(255,255,255,.9);text-align:center}
+.lang-fab{position:absolute;top:13px;right:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 11px;display:flex;align-items:center;gap:5px;color:#fff;font-size:.58rem;font-weight:700;letter-spacing:.1em;backdrop-filter:blur(5px)}
+.mgrid{padding:17px 13px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gi{background:var(--card);border-radius:var(--r);padding:17px 7px;display:flex;flex-direction:column;align-items:center;gap:9px;border:none;box-shadow:var(--sh);transition:.2s;width:100%}
+.gi:active{transform:scale(.93)}
+.gi-ic{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.gi-ic svg{width:34px;height:34px;stroke:var(--dark);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gi-lb{font-size:.51rem;font-weight:700;letter-spacing:.08em;text-align:center;line-height:1.3}
+/* SECTION HEADER */
+.sh{background:var(--dark);color:#fff;padding:54px 22px 26px;position:relative}
+.sh-ic{margin-bottom:9px}
+.sh-ic svg{width:34px;height:34px;stroke:#fff;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sh-title{font-family:'Dancing Script',cursive;font-size:2.6rem;line-height:1}
+.back{position:absolute;top:13px;left:13px;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.back svg{width:20px;height:20px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lang-s{position:absolute;top:13px;right:13px;background:rgba(255,255,255,.15);border:none;border-radius:8px;padding:6px 10px;color:#fff;font-size:.57rem;font-weight:700;letter-spacing:.1em;display:flex;align-items:center;gap:5px}
+.sb{padding:17px 17px 40px}
+/* CONTENT COMPONENTS */
+.card{background:var(--card);border-radius:var(--r);padding:19px;margin-bottom:13px;box-shadow:var(--sh)}
+.card-t{font-size:.63rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.card p{font-size:.82rem;line-height:1.72}
+.card ul{list-style:none}
+.card li{font-size:.82rem;line-height:1.7;padding:2px 0;display:flex;gap:8px}
+.card li::before{content:"—";color:var(--accent);flex-shrink:0}
+.wifi-card{background:var(--dark);color:#fff;border-radius:var(--r);padding:22px;text-align:center;margin-bottom:13px}
+.wifi-lbl{font-size:.6rem;letter-spacing:.2em;opacity:.65;margin-bottom:5px}
+.wifi-val{font-size:1.15rem;font-weight:700;letter-spacing:.08em;word-break:break-all}
+.ec{background:#111;color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:9px;display:flex;align-items:center;gap:14px}
+.ec-num{font-size:2rem;font-weight:800;color:var(--red);line-height:1;min-width:52px}
+.ec-n{font-size:.78rem;font-weight:600}
+.ec-d{font-size:.68rem;opacity:.6;margin-top:2px}
+.step{display:flex;gap:13px;margin-bottom:15px}
+.step-n{width:28px;height:28px;border-radius:50%;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:3px}
+.step-c h4{font-size:.82rem;font-weight:600;margin-bottom:3px}
+.step-c p{font-size:.76rem;color:#666;line-height:1.55}
+.rule{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--beige)}
+.rule:last-child{border-bottom:none}
+.r-ico{font-size:1.3rem;flex-shrink:0;width:30px;text-align:center;margin-top:2px}
+.r-t strong{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;margin-bottom:1px}
+.r-t span{font-size:.79rem;line-height:1.4}
+.ti{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--beige)}
+.ti:last-child{border-bottom:none}
+.t-ic{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.t-inf h4{font-size:.82rem;font-weight:600;margin-bottom:2px}
+.t-inf p{font-size:.76rem;color:#666;line-height:1.5}
+.ac{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:9px;box-shadow:var(--sh);display:flex;gap:13px;align-items:flex-start}
+.a-ic{font-size:1.8rem;flex-shrink:0}
+.a-inf h4{font-size:.82rem;font-weight:600;margin-bottom:2px}
+.a-inf p{font-size:.76rem;color:#666;line-height:1.5}
+.pc{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:9px;box-shadow:var(--sh)}
+.pc h4{font-size:.86rem;font-weight:600;margin-bottom:2px}
+.pc .pd{font-size:.77rem;color:#666;line-height:1.5}
+.pc .pm{font-size:.67rem;color:var(--accent);margin-top:4px;font-weight:600}
+.cb{background:var(--dark);color:#fff;border:none;border-radius:var(--r);padding:16px 22px;width:100%;font-size:.79rem;font-weight:600;letter-spacing:.07em;margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+.cb:active{opacity:.82}
+.footer{padding:26px;text-align:center;font-size:.6rem;color:#aaa;letter-spacing:.1em}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--beige);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="page active" id="p-cover">
+  <div class="cov-hero" id="cov-hero-bg">
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#C8BFB2 0%,#A8957E 60%,#8B7864 100%);display:flex;align-items:center;justify-content:center;font-size:7rem">🏔️</div>
+  </div>
+  <div class="cov-body">
+    <div class="cov-title" data-i="cover.title">Livret d'accueil</div>
+    <div class="cov-sub" data-i="cover.sub">WELCOME BOOK</div>
+    <div class="lang-grid">
+      <button class="lb on" onclick="setLang('fr')"><em>🇫🇷</em><span>FRANÇAIS</span></button>
+      <button class="lb" onclick="setLang('en')"><em>🇬🇧</em><span>ENGLISH</span></button>
+      <button class="lb" onclick="setLang('it')"><em>🇮🇹</em><span>ITALIANO</span></button>
+      <button class="lb" onclick="setLang('es')"><em>🇪🇸</em><span>ESPAÑOL</span></button>
+    </div>
+    <div class="cov-addr">
+      <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>36 PLACE DU VERNON · 38410 CHAMROUSSE</span>
+    </div>
+    <button class="enter-btn" onclick="goMenu()" data-i="cover.enter">DÉCOUVRIR</button>
+  </div>
+</div>
+
+<!-- ===== MENU ===== -->
+<div class="page" id="p-menu">
+  <div class="mhero">
+    <div class="mhero-ov">
+      <div class="mhero-title" data-i="menu.title">Guide de Bienvenue</div>
+      <div class="mhero-sub" data-i="menu.sub">SÉJOURNEZ, SKIEZ &amp; PROFITEZ</div>
+    </div>
+    <button class="lang-fab" onclick="cycleLang()" id="lang-fab-menu">🇫🇷 FR</button>
+  </div>
+  <div class="mgrid" id="menu-grid"></div>
+</div>
+
+<!-- ===== SECTION PAGE (reused) ===== -->
+<div class="page" id="p-section">
+  <div class="sh" id="s-header">
+    <button class="back" onclick="goBack()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lang-s" onclick="cycleLang()" id="lang-s-btn">🇫🇷 FR</button>
+    <div class="sh-ic" id="s-icon"></div>
+    <div class="sh-title" id="s-title"></div>
+  </div>
+  <div class="sb" id="s-body"></div>
+</div>
+
+<script>
+/* ============================================================
+   STATE
+============================================================ */
+let lang = 'fr';
+let currentSection = null;
+const flags = {fr:'🇫🇷',en:'🇬🇧',it:'🇮🇹',es:'🇪🇸'};
+const langCodes = {fr:'FR',en:'EN',it:'IT',es:'ES'};
+const allLangs = ['fr','en','it','es'];
+
+/* ============================================================
+   TRANSLATIONS
+============================================================ */
+const T = {
+fr:{
+  cover:{title:"Livret d'accueil",sub:"WELCOME BOOK",enter:"DÉCOUVRIR"},
+  menu:{title:"Guide de Bienvenue",sub:"SÉJOURNEZ, SKIEZ & PROFITEZ"},
+  labels:{bienvenue:"BIENVENUE",checkin:"CHECK IN",loc:"LOCALISATION",wifi:"WIFI",regles:"RÈGLES",transport:"TRANSPORTS",equip:"ÉQUIPEMENTS",activ:"ACTIVITÉS",infos:"INFOS",bars:"BARS & CLUBS",resto:"RESTAURANTS",shop:"SHOPPING",urg:"URGENCES",checkout:"CHECK OUT",contact:"CONTACT"},
+  s:{
+    bienvenue:{
+      title:"Bienvenue",
+      html:`<div class="card"><div class="card-t">Chers voyageurs</div><p>Bienvenue à Chamrousse ! Nous sommes ravis de vous accueillir dans notre logement au cœur de la station de ski. Nous espérons que votre séjour sera inoubliable, que vous veniez pour les pistes enneigées, les randonnées en raquettes ou simplement vous ressourcer dans ce cadre montagnard exceptionnel.</p></div><div class="card"><div class="card-t">Le logement</div><ul><li>Situé au cœur de la station de Chamrousse</li><li>Accès direct aux pistes et aux remontées mécaniques</li><li>Vue panoramique sur les Alpes</li><li>Capacité : voir votre réservation</li></ul></div><div class="card"><div class="card-t">À votre disposition</div><p>N'hésitez pas à nous contacter pour toute question. Nous sommes là pour rendre votre séjour aussi agréable que possible. Profitez pleinement de la montagne !</p></div>`
+    },
+    checkin:{
+      title:"Check In",
+      html:`<div class="card"><div class="card-t">Arrivée</div></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Heure d'arrivée</h4><p>À partir de 16h00. Départ avant 11h00. Arrivée tardive possible, contacter l'hôte.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Boîte à clés</h4><p>La boîte à clés est située à l'entrée du bâtiment. Le code vous sera communiqué par message avant votre arrivée.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Stationnement</h4><p>Parking à proximité de la résidence. Renseignements fournis avec le code d'accès.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Rangement ski</h4><p>Un local à skis est disponible dans la résidence. Demandez les instructions à l'hôte.</p></div></div><div class="card"><div class="card-t">Important</div><p>Prenez soin de bien fermer la porte à clé à chaque sortie. En cas de problème, contactez l'hôte immédiatement.</p></div>`
+    },
+    loc:{
+      title:"Localisation",
+      html:`<div class="card"><div class="card-t">Adresse</div><p><strong>36 Place du Vernon<br>38410 Chamrousse</strong></p></div><div class="card"><div class="card-t">Depuis Grenoble</div></div><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>En voiture</h4><p>45 minutes depuis Grenoble par la D111. Route de montagne sinueuse, prévoir des chaînes ou pneus neige en hiver.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Depuis Lyon (aéroport)</h4><p>Aéroport Lyon-Saint-Exupéry → Grenoble en navette, puis voiture jusqu'à Chamrousse. Durée totale : environ 2h.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Depuis Genève (aéroport)</h4><p>Genève → Grenoble par autoroute A41, puis D111 vers Chamrousse. Durée totale : environ 2h30.</p></div></div><div class="card"><div class="card-t">GPS</div><p>Entrer "Chamrousse - Place du Vernon" dans votre GPS. En cas de doute, suivre les panneaux "Chamrousse Recoin".</p></div>`
+    },
+    wifi:{
+      title:"WiFi",
+      html:`<div class="wifi-card"><div class="wifi-lbl">RÉSEAU</div><div class="wifi-val" id="wifi-net">Chamrousse_Home</div></div><div class="wifi-card"><div class="wifi-lbl">MOT DE PASSE</div><div class="wifi-val" id="wifi-pwd">À renseigner</div></div><div class="card"><div class="card-t">Conseils</div><ul><li>Connexion optimale dans le salon et les chambres</li><li>Évitez les téléchargements massifs pour garder une bonne connexion</li><li>En cas de problème, redémarrez le routeur (boîtier blanc)</li></ul></div>`
+    },
+    regles:{
+      title:"Règles",
+      html:`<div class="card"><div class="rule"><div class="r-ico">🚭</div><div class="r-t"><strong>NON FUMEUR</strong><span>Interdiction de fumer à l'intérieur du logement et sur les balcons. Fumeurs : zone dédiée en extérieur.</span></div></div><div class="rule"><div class="r-ico">🐾</div><div class="r-t"><strong>PAS D'ANIMAUX</strong><span>Les animaux de compagnie ne sont pas acceptés dans le logement.</span></div></div><div class="rule"><div class="r-ico">🎉</div><div class="r-t"><strong>PAS DE FÊTES</strong><span>Les soirées et fêtes bruyantes sont interdites. Respect des voisins obligatoire.</span></div></div><div class="rule"><div class="r-ico">🔇</div><div class="r-t"><strong>SILENCE 22H–8H</strong><span>Silence à respecter entre 22h et 8h du matin. Soyez courtois envers les voisins.</span></div></div><div class="rule"><div class="r-ico">👟</div><div class="r-t"><strong>CHAUSSURES</strong><span>Retirer les chaussures de ski et chaussures boueuses à l'entrée. Espace prévu à cet effet.</span></div></div><div class="rule"><div class="r-ico">🏠</div><div class="r-t"><strong>OCCUPANTS</strong><span>Nombre d'occupants limité à la capacité indiquée dans la réservation.</span></div></div><div class="rule"><div class="r-ico">🗑️</div><div class="r-t"><strong>POUBELLES</strong><span>Trier les déchets et déposer les poubelles dans les bacs prévus à l'extérieur.</span></div></div></div>`
+    },
+    transport:{
+      title:"Transports",
+      html:`<div class="card"><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>Voiture (recommandé)</h4><p>Indispensable en hiver. Pneus neige ou chaînes obligatoires. Parking à la résidence ou parking public à proximité.</p></div></div><div class="ti"><div class="t-ic">🚌</div><div class="t-inf"><h4>Bus Transisère Ligne 6220</h4><p>Grenoble ↔ Chamrousse. Départs depuis Grenoble-Gare routière. Durée : 1h environ. Fréquence réduite en semaine.</p></div></div><div class="ti"><div class="t-ic">🚂</div><div class="t-inf"><h4>Train + Bus</h4><p>TGV jusqu'à Grenoble (gare de Grenoble), puis bus Transisère jusqu'à Chamrousse.</p></div></div><div class="ti"><div class="t-ic">🚡</div><div class="t-inf"><h4>Télécabines & Remontées</h4><p>Navette gratuite intra-station. Accès aux pistes depuis le bas de la station (Recoin ou Roche-Béranger).</p></div></div><div class="ti"><div class="t-ic">🚕</div><div class="t-inf"><h4>Taxi / VTC</h4><p>Taxis Grenoble disponibles 24h/24. Compter ~60-80€ depuis Grenoble. Réservation conseillée.</p></div></div></div>`
+    },
+    equip:{
+      title:"Équipements",
+      html:`<div class="card"><div class="card-t">Cuisine</div><ul><li>Plaques de cuisson électriques</li><li>Four / Micro-ondes</li><li>Réfrigérateur / Congélateur</li><li>Lave-vaisselle</li><li>Cafetière, bouilloire, grille-pain</li><li>Vaisselle et ustensiles complets</li></ul></div><div class="card"><div class="card-t">Séjour & Chambres</div><ul><li>TV connectée avec Netflix</li><li>WiFi haut débit</li><li>Chauffage central</li><li>Linge de lit fourni</li><li>Serviettes de bain fournies</li><li>Sèche-cheveux</li></ul></div><div class="card"><div class="card-t">Équipements Ski</div><ul><li>Local à skis sécurisé</li><li>Chauffe-chaussures</li><li>Séchoir à vêtements</li><li>Porte-skis sur demande</li></ul></div><div class="card"><div class="card-t">Confort</div><ul><li>Machine à laver</li><li>Fer à repasser et planche</li><li>Aspirateur</li><li>Détergents et produits ménagers</li></ul></div>`
+    },
+    activ:{
+      title:"Activités",
+      html:`<div class="ac"><div class="a-ic">⛷️</div><div class="a-inf"><h4>Ski Alpin</h4><p>Chamrousse : 75 km de pistes, 90 pistes de tous niveaux (vert, bleu, rouge, noir). Forfaits journée ou semaine disponibles aux caisses.</p></div></div><div class="ac"><div class="a-ic">🏂</div><div class="a-inf"><h4>Snowboard & Freestyle</h4><p>Snow Park dédié avec kickers et modules. Cours disponibles à l'ESF Chamrousse.</p></div></div><div class="ac"><div class="a-ic">🎿</div><div class="a-inf"><h4>Ski de Fond</h4><p>22 km de pistes nordiques accessibles depuis la station. Idéal pour tous niveaux.</p></div></div><div class="ac"><div class="a-ic">🧑‍🏫</div><div class="a-inf"><h4>École de Ski (ESF)</h4><p>L'ESF Chamrousse propose des cours pour enfants et adultes, du débutant à l'expert. Réservation en ligne conseillée.</p></div></div><div class="ac"><div class="a-ic">🥾</div><div class="a-inf"><h4>Raquettes à Neige</h4><p>Location à la station. Sentiers balisés autour de Chamrousse. Randonnées guidées disponibles.</p></div></div><div class="ac"><div class="a-ic">🛷</div><div class="a-inf"><h4>Luge</h4><p>Piste de luge ouverte à tous. Location de luges sur place. Idéal pour les familles.</p></div></div><div class="ac"><div class="a-ic">⛸️</div><div class="a-inf"><h4>Patinoire</h4><p>Patinoire couverte à Chamrousse (Recoin). Ouverture selon conditions. Location de patins sur place.</p></div></div><div class="ac"><div class="a-ic">🐕</div><div class="a-inf"><h4>Chiens de Traîneau</h4><p>Balades en chiens de traîneau disponibles certains weekends. Renseignements à l'Office du Tourisme.</p></div></div>`
+    },
+    infos:{
+      title:"Infos Pratiques",
+      html:`<div class="card"><div class="card-t">Office du Tourisme</div><p>Place de Belledonne, 38410 Chamrousse<br>Horaires : 9h–12h30 / 14h–18h (saison)<br>Tél : 04 76 89 92 65</p></div><div class="card"><div class="card-t">Météo & Enneigement</div><ul><li>Météo montagne : météo-france.fr</li><li>Enneigement pistes : chamrousse.com</li><li>État des routes : bison-fute.gouv.fr</li><li>Vigilance neige/verglas : via-michelin.fr</li></ul></div><div class="card"><div class="card-t">Santé</div><ul><li>Infirmerie de station : Renseignements à l'OT</li><li>Médecin à Grenoble : 15 km</li><li>Pharmacie : en station (horaires saison)</li><li>CHU Grenoble : 04 76 76 75 75</li></ul></div><div class="card"><div class="card-t">Banque & Services</div><ul><li>Distributeur ATM à la station</li><li>Poste la plus proche : Grenoble</li><li>Laverie : Grenoble (40 min)</li></ul></div>`
+    },
+    bars:{
+      title:"Bars & Clubs",
+      html:`<div class="pc"><h4>Le Snowbird</h4><div class="pd">Bar après-ski emblématique. Ambiance conviviale, cocktails et musique live certains weekends.</div><div class="pm">📍 Chamrousse Recoin · Après-ski dès 15h</div></div><div class="pc"><h4>Le Yéti Bar</h4><div class="pd">Bar chaleureux au pied des pistes. Idéal pour se réchauffer avec une vin chaud ou une bière après le ski.</div><div class="pm">📍 Chamrousse Roche-Béranger · Ouvert midi et soir</div></div><div class="pc"><h4>La Terrasse du Recoin</h4><div class="pd">Bar-terrasse avec vue panoramique sur les pistes. Idéal pour l'après-ski au soleil couchant.</div><div class="pm">📍 Chamrousse Recoin · Après-ski 14h–19h</div></div><div class="card"><div class="card-t">Bon à savoir</div><p>La vie nocturne à Chamrousse est modérée. Pour des clubs et bars animés, Grenoble (45 min) offre de nombreuses options.</p></div>`
+    },
+    resto:{
+      title:"Restaurants",
+      html:`<div class="pc"><h4>Le Chamois d'Or</h4><div class="pd">Restaurant traditionnel savoyard. Fondues, raclettes et tartiflettes dans un cadre montagnard authentique.</div><div class="pm">📍 Place du Vernon · Réservation conseillée le weekend</div></div><div class="pc"><h4>La Marmotte</h4><div class="pd">Pizzas, grillades et plats savoyards. Ambiance familiale, rapport qualité-prix excellent.</div><div class="pm">📍 Chamrousse Recoin · Midi & soir en saison</div></div><div class="pc"><h4>Le Recoin Restaurant</h4><div class="pd">Cuisine de montagne raffinée. Menu dégustation et carte des vins soignée. Vue imprenable sur les pistes.</div><div class="pm">📍 Hôtel Le Recoin · Réservation indispensable</div></div><div class="pc"><h4>Restaurant du Lac Achard</h4><div class="pd">Accessible en raquettes ou à pied. Cadre exceptionnel au bord du lac. Plats chauds et sandwichs de montagne.</div><div class="pm">📍 Lac Achard (30 min à pied) · Déjeuner uniquement</div></div><div class="pc"><h4>Self des Pistes</h4><div class="pd">Self-service pratique au pied des pistes. Idéal pour le déjeuner rapide pendant la journée de ski.</div><div class="pm">📍 Front de Neige Recoin · 11h30–14h30</div></div>`
+    },
+    shop:{
+      title:"Shopping",
+      html:`<div class="card"><div class="card-t">Alimentation</div></div><div class="pc"><h4>Spar Chamrousse</h4><div class="pd">Supermarché de la station. Produits alimentaires, boissons, articles ski de base.</div><div class="pm">📍 Centre station · 8h30–20h en saison</div></div><div class="card" style="margin-top:13px"><div class="card-t">Matériel de Ski</div></div><div class="pc"><h4>Intersport Chamrousse</h4><div class="pd">Location et vente de matériel de ski. Skis, snowboards, chaussures, vêtements. Réglages et service rapide.</div><div class="pm">📍 Front de Neige · 8h–19h en saison</div></div><div class="pc"><h4>Ski Set / Sport 2000</h4><div class="pd">Location de skis toutes gammes. Excellent rapport qualité-prix. Réservation en ligne recommandée.</div><div class="pm">📍 Centre Chamrousse · 8h–18h30</div></div><div class="card"><div class="card-t">Souvenirs & Cadeaux</div><ul><li>Boutique de la station : souvenirs et vêtements</li><li>Artisanat local à l'Office du Tourisme</li><li>Grenoble (45 min) pour les boutiques spécialisées</li></ul></div>`
+    },
+    urg:{
+      title:"Urgences",
+      html:`<div class="ec"><div class="ec-num">15</div><div class="ec-info"><div class="ec-n">SAMU</div><div class="ec-d">Urgences médicales</div></div></div><div class="ec"><div class="ec-num">17</div><div class="ec-info"><div class="ec-n">POLICE / GENDARMERIE</div><div class="ec-d">Urgences police</div></div></div><div class="ec"><div class="ec-num">18</div><div class="ec-info"><div class="ec-n">POMPIERS</div><div class="ec-d">Incendie & secours</div></div></div><div class="ec"><div class="ec-num">112</div><div class="ec-info"><div class="ec-n">URGENCE EUROPÉENNE</div><div class="ec-d">Depuis un portable (EU)</div></div></div><div class="ec"><div class="ec-num">114</div><div class="ec-info"><div class="ec-n">SOURDS & MALENTENDANTS</div><div class="ec-d">SMS d'urgence</div></div></div><div class="card" style="margin-top:6px"><div class="card-t">Secours en Montagne</div><ul><li>PGHM Isère : 04 76 22 22 22</li><li>Pisteurs-secouristes : contactez les remontées mécaniques</li><li>CHU Grenoble Urgences : 04 76 76 75 75</li></ul></div><div class="card"><div class="card-t">En cas d'accident de ski</div><ul><li>Restez calme et appelez le 15 ou les secours piste</li><li>Ne déplacez pas le blessé sauf danger immédiat</li><li>Signalez votre position exacte aux secours</li></ul></div>`
+    },
+    checkout:{
+      title:"Check Out",
+      html:`<div class="card"><div class="card-t">Heure de départ</div><p>Merci de libérer le logement <strong>avant 11h00</strong>. Une heure de départ tardive peut être arrangée selon disponibilité (contacter l'hôte).</p></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Linge de lit</h4><p>Retirez les draps et taies d'oreiller. Laissez-les dans la salle de bain ou comme indiqué.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Vaisselle</h4><p>Faites la vaisselle ou lancez le lave-vaisselle avant de partir.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Poubelles</h4><p>Videz toutes les poubelles et déposez-les dans les bacs extérieurs en triant les déchets.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Fenêtres & chauffage</h4><p>Fermez toutes les fenêtres. Réduisez le chauffage au minimum (ne pas l'éteindre complètement).</p></div></div><div class="step"><div class="step-n">5</div><div class="step-c"><h4>Clés</h4><p>Déposez les clés dans la boîte à clés ou comme indiqué par l'hôte. Fermez bien la porte.</p></div></div><div class="card"><div class="card-t">Merci !</div><p>Merci pour votre séjour ! N'hésitez pas à laisser un avis sur la plateforme de réservation. Nous espérons vous revoir bientôt à Chamrousse ⛷️</p></div>`
+    },
+    contact:{
+      title:"Contact",
+      html:`<div class="card"><div class="card-t">Votre hôte</div><p>Pour toute question ou besoin, n'hésitez pas à nous contacter. Nous répondons généralement dans l'heure.</p></div><button class="cb" onclick="tel()">📞 Appeler l'hôte</button><button class="cb" onclick="sms()">💬 Envoyer un message</button><div class="card" style="margin-top:6px"><div class="card-t">Numéros utiles</div><ul><li>Office du Tourisme : 04 76 89 92 65</li><li>Remontées mécaniques : chamrousse.com</li><li>Météo montagne : 3250</li><li>Taxi Grenoble : 04 76 54 42 54</li></ul></div><div class="card"><div class="card-t">Réseaux sociaux</div><ul><li>Chamrousse station : @chamrousse_officiel</li><li>Conditions pistes : chamrousse.com/enneigement</li></ul></div>`
+    }
+  }
+},
+en:{
+  cover:{title:"Welcome Book",sub:"LIVRET D'ACCUEIL",enter:"DISCOVER"},
+  menu:{title:"Welcome Guide",sub:"STAY, SKI & ENJOY"},
+  labels:{bienvenue:"WELCOME",checkin:"CHECK IN",loc:"LOCATION",wifi:"WIFI",regles:"RULES",transport:"TRANSPORT",equip:"AMENITIES",activ:"ACTIVITIES",infos:"INFO",bars:"BARS & CLUBS",resto:"RESTAURANTS",shop:"SHOPPING",urg:"EMERGENCY",checkout:"CHECK OUT",contact:"CONTACT"},
+  s:{
+    bienvenue:{title:"Welcome",html:`<div class="card"><div class="card-t">Dear Guests</div><p>Welcome to Chamrousse! We are delighted to have you in our apartment at the heart of this ski resort. We hope your stay will be unforgettable, whether you are here for the snowy slopes, snowshoe hikes, or simply to recharge in this exceptional mountain setting.</p></div><div class="card"><div class="card-t">The Apartment</div><ul><li>Located in the heart of Chamrousse ski resort</li><li>Direct access to slopes and ski lifts</li><li>Panoramic views of the Alps</li><li>Capacity: see your booking</li></ul></div><div class="card"><div class="card-t">At Your Service</div><p>Don't hesitate to contact us for any question. We are here to make your stay as pleasant as possible. Enjoy the mountain!</p></div>`},
+    checkin:{title:"Check In",html:`<div class="card"><div class="card-t">Arrival</div></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Check-in Time</h4><p>From 4:00 PM. Check-out before 11:00 AM. Late arrival possible, contact the host.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Key Box</h4><p>The key box is located at the building entrance. The code will be sent to you before arrival.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Parking</h4><p>Parking near the residence. Information provided with the access code.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Ski Storage</h4><p>A ski locker room is available in the residence. Ask the host for instructions.</p></div></div><div class="card"><div class="card-t">Important</div><p>Always lock the door when going out. In case of any problem, contact the host immediately.</p></div>`},
+    loc:{title:"Location",html:`<div class="card"><div class="card-t">Address</div><p><strong>36 Place du Vernon<br>38410 Chamrousse, France</strong></p></div><div class="card"><div class="card-t">From Grenoble</div></div><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>By Car</h4><p>45 minutes from Grenoble via D111. Winding mountain road — snow tyres or chains mandatory in winter.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>From Lyon Airport</h4><p>Lyon-Saint-Exupéry Airport → Grenoble by shuttle, then drive to Chamrousse. Total: ~2 hours.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>From Geneva Airport</h4><p>Geneva → Grenoble via A41, then D111 to Chamrousse. Total: ~2.5 hours.</p></div></div><div class="card"><div class="card-t">GPS</div><p>Enter "Chamrousse - Place du Vernon" in your GPS. If unsure, follow signs for "Chamrousse Recoin".</p></div>`},
+    wifi:{title:"WiFi",html:`<div class="wifi-card"><div class="wifi-lbl">NETWORK</div><div class="wifi-val">Chamrousse_Home</div></div><div class="wifi-card"><div class="wifi-lbl">PASSWORD</div><div class="wifi-val">To be provided</div></div><div class="card"><div class="card-t">Tips</div><ul><li>Best connection in living room and bedrooms</li><li>Avoid heavy downloads to maintain good speed</li><li>If issues arise, restart the router (white box)</li></ul></div>`},
+    regles:{title:"House Rules",html:`<div class="card"><div class="rule"><div class="r-ico">🚭</div><div class="r-t"><strong>NO SMOKING</strong><span>No smoking inside the apartment or on balconies. Designated outdoor smoking area.</span></div></div><div class="rule"><div class="r-ico">🐾</div><div class="r-t"><strong>NO PETS</strong><span>Pets are not allowed in the apartment.</span></div></div><div class="rule"><div class="r-ico">🎉</div><div class="r-t"><strong>NO PARTIES</strong><span>Loud parties and gatherings are prohibited. Respect for neighbours is mandatory.</span></div></div><div class="rule"><div class="r-ico">🔇</div><div class="r-t"><strong>QUIET 10PM–8AM</strong><span>Silence between 10 PM and 8 AM. Be courteous to neighbours.</span></div></div><div class="rule"><div class="r-ico">👟</div><div class="r-t"><strong>SHOES</strong><span>Remove ski boots and dirty shoes at the entrance. Space provided.</span></div></div><div class="rule"><div class="r-ico">🏠</div><div class="r-t"><strong>OCCUPANCY</strong><span>Number of guests limited to capacity shown in booking.</span></div></div><div class="rule"><div class="r-ico">🗑️</div><div class="r-t"><strong>RUBBISH</strong><span>Sort waste and place rubbish in the outdoor bins provided.</span></div></div></div>`},
+    transport:{title:"Transport",html:`<div class="card"><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>Car (Recommended)</h4><p>Essential in winter. Snow tyres or chains required. Parking at or near the residence.</p></div></div><div class="ti"><div class="t-ic">🚌</div><div class="t-inf"><h4>Bus Transisère Line 6220</h4><p>Grenoble ↔ Chamrousse. Departs from Grenoble bus station. Duration: ~1 hour.</p></div></div><div class="ti"><div class="t-ic">🚂</div><div class="t-inf"><h4>Train + Bus</h4><p>TGV to Grenoble station, then Transisère bus to Chamrousse.</p></div></div><div class="ti"><div class="t-ic">🚡</div><div class="t-inf"><h4>Gondolas & Ski Lifts</h4><p>Free shuttle within the resort. Ski access from the bottom of Recoin or Roche-Béranger.</p></div></div><div class="ti"><div class="t-ic">🚕</div><div class="t-inf"><h4>Taxi / Rideshare</h4><p>Grenoble taxis available 24/7. ~€60-80 from Grenoble. Booking advised.</p></div></div></div>`},
+    equip:{title:"Amenities",html:`<div class="card"><div class="card-t">Kitchen</div><ul><li>Electric hob</li><li>Oven / Microwave</li><li>Fridge / Freezer</li><li>Dishwasher</li><li>Coffee maker, kettle, toaster</li><li>Full crockery and utensils</li></ul></div><div class="card"><div class="card-t">Living & Bedrooms</div><ul><li>Smart TV with Netflix</li><li>High-speed WiFi</li><li>Central heating</li><li>Bed linen provided</li><li>Bath towels provided</li><li>Hairdryer</li></ul></div><div class="card"><div class="card-t">Ski Equipment</div><ul><li>Secure ski locker</li><li>Boot warmer</li><li>Clothes dryer</li><li>Ski rack on request</li></ul></div><div class="card"><div class="card-t">Comfort</div><ul><li>Washing machine</li><li>Iron and ironing board</li><li>Vacuum cleaner</li><li>Cleaning products</li></ul></div>`},
+    activ:{title:"Activities",html:`<div class="ac"><div class="a-ic">⛷️</div><div class="a-inf"><h4>Downhill Skiing</h4><p>Chamrousse: 75 km of runs, 90 slopes for all levels (green, blue, red, black). Day or week passes at ticket offices.</p></div></div><div class="ac"><div class="a-ic">🏂</div><div class="a-inf"><h4>Snowboard & Freestyle</h4><p>Dedicated snow park with kickers and modules. Lessons available at ESF Chamrousse ski school.</p></div></div><div class="ac"><div class="a-ic">🎿</div><div class="a-inf"><h4>Cross-Country Skiing</h4><p>22 km of nordic tracks accessible from the resort. Suitable for all levels.</p></div></div><div class="ac"><div class="a-ic">🧑‍🏫</div><div class="a-inf"><h4>Ski School (ESF)</h4><p>ESF Chamrousse offers lessons for children and adults, from beginner to expert. Online booking recommended.</p></div></div><div class="ac"><div class="a-ic">🥾</div><div class="a-inf"><h4>Snowshoeing</h4><p>Hire from the resort. Marked trails around Chamrousse. Guided hikes available.</p></div></div><div class="ac"><div class="a-ic">🛷</div><div class="a-inf"><h4>Sledging</h4><p>Sledge run open to all. Sled hire on site. Perfect for families.</p></div></div><div class="ac"><div class="a-ic">⛸️</div><div class="a-inf"><h4>Ice Skating</h4><p>Covered ice rink at Chamrousse Recoin. Open subject to conditions. Skate hire available.</p></div></div><div class="ac"><div class="a-ic">🐕</div><div class="a-inf"><h4>Dog Sledding</h4><p>Husky sled rides available some weekends. Ask at the Tourist Office for dates.</p></div></div>`},
+    infos:{title:"Useful Info",html:`<div class="card"><div class="card-t">Tourist Office</div><p>Place de Belledonne, 38410 Chamrousse<br>Hours: 9AM–12:30PM / 2PM–6PM (season)<br>Tel: +33 4 76 89 92 65</p></div><div class="card"><div class="card-t">Weather & Snow</div><ul><li>Mountain weather: meteofrance.com</li><li>Snow conditions: chamrousse.com</li><li>Road conditions: bison-fute.gouv.fr</li></ul></div><div class="card"><div class="card-t">Health</div><ul><li>Resort medical centre: ask at Tourist Office</li><li>Doctor in Grenoble: 15 km away</li><li>Pharmacy: in resort (seasonal hours)</li><li>Grenoble University Hospital: +33 4 76 76 75 75</li></ul></div><div class="card"><div class="card-t">Banking & Services</div><ul><li>ATM available at the resort</li><li>Nearest post office: Grenoble</li><li>Launderette: Grenoble (40 min)</li></ul></div>`},
+    bars:{title:"Bars & Clubs",html:`<div class="pc"><h4>Le Snowbird</h4><div class="pd">Emblematic après-ski bar. Friendly atmosphere, cocktails and live music some weekends.</div><div class="pm">📍 Chamrousse Recoin · Après-ski from 3PM</div></div><div class="pc"><h4>Le Yéti Bar</h4><div class="pd">Cosy bar at the foot of the slopes. Perfect for warming up with mulled wine or a beer after skiing.</div><div class="pm">📍 Chamrousse Roche-Béranger · Open lunch and evening</div></div><div class="pc"><h4>La Terrasse du Recoin</h4><div class="pd">Terrace bar with panoramic views of the slopes. Ideal for après-ski in the sunset.</div><div class="pm">📍 Chamrousse Recoin · 2PM–7PM</div></div><div class="card"><div class="card-t">Good to Know</div><p>Nightlife at Chamrousse is relaxed. For clubs and lively bars, Grenoble (45 min) has many options.</p></div>`},
+    resto:{title:"Restaurants",html:`<div class="pc"><h4>Le Chamois d'Or</h4><div class="pd">Traditional Savoyard restaurant. Fondues, raclettes and tartiflettes in an authentic mountain setting.</div><div class="pm">📍 Place du Vernon · Booking advised at weekends</div></div><div class="pc"><h4>La Marmotte</h4><div class="pd">Pizzas, grills and mountain dishes. Family atmosphere, excellent value for money.</div><div class="pm">📍 Chamrousse Recoin · Lunch & dinner in season</div></div><div class="pc"><h4>Le Recoin Restaurant</h4><div class="pd">Refined mountain cuisine. Tasting menu and fine wine list. Breathtaking views of the slopes.</div><div class="pm">📍 Hôtel Le Recoin · Reservation essential</div></div><div class="pc"><h4>Lac Achard Restaurant</h4><div class="pd">Accessible by snowshoe or on foot. Exceptional lakeside setting. Hot meals and mountain sandwiches.</div><div class="pm">📍 Lac Achard (30 min walk) · Lunch only</div></div><div class="pc"><h4>Self des Pistes</h4><div class="pd">Convenient self-service at the foot of the slopes. Perfect for a quick lunch during a ski day.</div><div class="pm">📍 Front de Neige Recoin · 11:30AM–2:30PM</div></div>`},
+    shop:{title:"Shopping",html:`<div class="card"><div class="card-t">Food Shopping</div></div><div class="pc"><h4>Spar Chamrousse</h4><div class="pd">Resort supermarket. Food, drinks, basic ski items.</div><div class="pm">📍 Resort centre · 8:30AM–8PM in season</div></div><div class="card" style="margin-top:13px"><div class="card-t">Ski Equipment</div></div><div class="pc"><h4>Intersport Chamrousse</h4><div class="pd">Ski hire and sales. Skis, snowboards, boots, clothing. Fast fitting and servicing.</div><div class="pm">📍 Front de Neige · 8AM–7PM in season</div></div><div class="pc"><h4>Ski Set / Sport 2000</h4><div class="pd">All-range ski hire. Excellent value. Online booking recommended.</div><div class="pm">📍 Chamrousse centre · 8AM–6:30PM</div></div><div class="card"><div class="card-t">Souvenirs & Gifts</div><ul><li>Resort boutique: souvenirs and clothing</li><li>Local crafts at the Tourist Office</li><li>Grenoble (45 min) for specialist shops</li></ul></div>`},
+    urg:{title:"Emergency",html:`<div class="ec"><div class="ec-num">15</div><div class="ec-info"><div class="ec-n">SAMU</div><div class="ec-d">Medical emergencies</div></div></div><div class="ec"><div class="ec-num">17</div><div class="ec-info"><div class="ec-n">POLICE</div><div class="ec-d">Police emergencies</div></div></div><div class="ec"><div class="ec-num">18</div><div class="ec-info"><div class="ec-n">FIRE BRIGADE</div><div class="ec-d">Fire & rescue</div></div></div><div class="ec"><div class="ec-num">112</div><div class="ec-info"><div class="ec-n">EUROPEAN EMERGENCY</div><div class="ec-d">From any mobile (EU)</div></div></div><div class="card" style="margin-top:6px"><div class="card-t">Mountain Rescue</div><ul><li>PGHM Isère (mountain rescue): +33 4 76 22 22 22</li><li>Ski patrol: contact ski lifts staff</li><li>Grenoble University Hospital: +33 4 76 76 75 75</li></ul></div><div class="card"><div class="card-t">If a Ski Accident Occurs</div><ul><li>Stay calm and call 15 or ski patrol</li><li>Do not move the injured person unless in immediate danger</li><li>Give your exact location to rescue services</li></ul></div>`},
+    checkout:{title:"Check Out",html:`<div class="card"><div class="card-t">Departure Time</div><p>Please vacate the apartment <strong>before 11:00 AM</strong>. Late check-out may be arranged subject to availability (contact host).</p></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Bed Linen</h4><p>Strip the sheets and pillowcases. Leave them in the bathroom or as indicated.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Dishes</h4><p>Wash up or run the dishwasher before leaving.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Rubbish</h4><p>Empty all bins and deposit sorted waste in the outdoor bins.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Windows & Heating</h4><p>Close all windows. Turn heating to minimum (do not switch off completely).</p></div></div><div class="step"><div class="step-n">5</div><div class="step-c"><h4>Keys</h4><p>Return keys to the key box or as indicated by host. Make sure the door is locked.</p></div></div><div class="card"><div class="card-t">Thank You!</div><p>Thank you for staying with us! Feel free to leave a review on the booking platform. We hope to see you again soon in Chamrousse ⛷️</p></div>`},
+    contact:{title:"Contact",html:`<div class="card"><div class="card-t">Your Host</div><p>For any questions or needs, don't hesitate to contact us. We usually respond within the hour.</p></div><button class="cb" onclick="tel()">📞 Call the Host</button><button class="cb" onclick="sms()">💬 Send a Message</button><div class="card" style="margin-top:6px"><div class="card-t">Useful Numbers</div><ul><li>Tourist Office: +33 4 76 89 92 65</li><li>Ski lifts: chamrousse.com</li><li>Mountain weather: 3250</li><li>Grenoble Taxi: +33 4 76 54 42 54</li></ul></div>`}
+  }
+},
+it:{
+  cover:{title:"Libretto di Accoglienza",sub:"WELCOME BOOK",enter:"SCOPRI"},
+  menu:{title:"Guida di Benvenuto",sub:"SOGGIORNA, SCIA & GODITI"},
+  labels:{bienvenue:"BENVENUTO",checkin:"CHECK IN",loc:"POSIZIONE",wifi:"WIFI",regles:"REGOLE",transport:"TRASPORTI",equip:"DOTAZIONI",activ:"ATTIVITÀ",infos:"INFO",bars:"BAR & CLUB",resto:"RISTORANTI",shop:"SHOPPING",urg:"EMERGENZE",checkout:"CHECK OUT",contact:"CONTATTO"},
+  s:{
+    bienvenue:{title:"Benvenuto",html:`<div class="card"><div class="card-t">Cari Ospiti</div><p>Benvenuti a Chamrousse! Siamo lieti di accogliervi nel nostro appartamento nel cuore di questa stazione sciistica. Speriamo che il vostro soggiorno sia indimenticabile, che siate qui per le piste innevate, le escursioni con le ciaspole o semplicemente per ricaricarvi in questo eccezionale contesto montano.</p></div><div class="card"><div class="card-t">L'Appartamento</div><ul><li>Situato nel cuore della stazione di Chamrousse</li><li>Accesso diretto alle piste e agli impianti di risalita</li><li>Vista panoramica sulle Alpi</li><li>Capacità: vedere la prenotazione</li></ul></div>`},
+    checkin:{title:"Check In",html:`<div class="step"><div class="step-n">1</div><div class="step-c"><h4>Orario di Arrivo</h4><p>A partire dalle 16:00. Partenza entro le 11:00. Arrivo tardivo possibile, contattare l'host.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Cassetta Chiavi</h4><p>La cassetta delle chiavi si trova all'ingresso dell'edificio. Il codice verrà comunicato prima dell'arrivo.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Parcheggio</h4><p>Parcheggio vicino alla residenza. Informazioni fornite con il codice di accesso.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Deposito Sci</h4><p>Un locale sci sicuro è disponibile nella residenza.</p></div></div>`},
+    loc:{title:"Posizione",html:`<div class="card"><div class="card-t">Indirizzo</div><p><strong>36 Place du Vernon<br>38410 Chamrousse, Francia</strong></p></div><div class="card"><div class="card-t">Da Grenoble</div></div><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>In Auto</h4><p>45 minuti da Grenoble via D111. Strada di montagna tortuosa — pneumatici invernali o catene obbligatorie.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Da Lione (aeroporto)</h4><p>Aeroporto di Lione-Saint-Exupéry → Grenoble in navetta, poi auto fino a Chamrousse. Durata: ~2 ore.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Da Ginevra (aeroporto)</h4><p>Ginevra → Grenoble via A41, poi D111 verso Chamrousse. Durata: ~2h30.</p></div></div>`},
+    wifi:{title:"WiFi",html:`<div class="wifi-card"><div class="wifi-lbl">RETE</div><div class="wifi-val">Chamrousse_Home</div></div><div class="wifi-card"><div class="wifi-lbl">PASSWORD</div><div class="wifi-val">Da fornire</div></div><div class="card"><div class="card-t">Consigli</div><ul><li>Connessione ottimale in soggiorno e camere</li><li>Evitare download pesanti</li><li>In caso di problemi riavviare il router</li></ul></div>`},
+    regles:{title:"Regole",html:`<div class="card"><div class="rule"><div class="r-ico">🚭</div><div class="r-t"><strong>NON FUMATORI</strong><span>Vietato fumare all'interno e sui balconi. Area fumatori all'esterno.</span></div></div><div class="rule"><div class="r-ico">🐾</div><div class="r-t"><strong>NO ANIMALI</strong><span>Gli animali domestici non sono ammessi nell'appartamento.</span></div></div><div class="rule"><div class="r-ico">🎉</div><div class="r-t"><strong>NO FESTE</strong><span>Feste rumorose vietate. Rispetto dei vicini obbligatorio.</span></div></div><div class="rule"><div class="r-ico">🔇</div><div class="r-t"><strong>SILENZIO 22H–8H</strong><span>Silenzio tra le 22:00 e le 8:00.</span></div></div><div class="rule"><div class="r-ico">👟</div><div class="r-t"><strong>SCARPE</strong><span>Togliere scarpe da sci e scarpe fangose all'ingresso.</span></div></div></div>`},
+    transport:{title:"Trasporti",html:`<div class="card"><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>Auto (Consigliata)</h4><p>Indispensabile in inverno. Pneumatici invernali o catene obbligatori.</p></div></div><div class="ti"><div class="t-ic">🚌</div><div class="t-inf"><h4>Bus Transisère Linea 6220</h4><p>Grenoble ↔ Chamrousse. Dalla stazione bus di Grenoble. Durata: ~1 ora.</p></div></div><div class="ti"><div class="t-ic">🚂</div><div class="t-inf"><h4>Treno + Bus</h4><p>TGV fino a Grenoble, poi bus Transisère fino a Chamrousse.</p></div></div><div class="ti"><div class="t-ic">🚕</div><div class="t-inf"><h4>Taxi / VTC</h4><p>Taxi di Grenoble disponibili 24/7. ~60-80€ da Grenoble.</p></div></div></div>`},
+    equip:{title:"Dotazioni",html:`<div class="card"><div class="card-t">Cucina</div><ul><li>Piano cottura elettrico</li><li>Forno / Microonde</li><li>Frigorifero / Congelatore</li><li>Lavastoviglie</li><li>Caffettiera, bollitore, tostapane</li></ul></div><div class="card"><div class="card-t">Soggiorno & Camere</div><ul><li>Smart TV con Netflix</li><li>WiFi ad alta velocità</li><li>Riscaldamento centralizzato</li><li>Biancheria da letto fornita</li><li>Asciugamani forniti</li></ul></div><div class="card"><div class="card-t">Sci</div><ul><li>Locale sci sicuro</li><li>Scalda scarponi</li><li>Stendibiancheria</li></ul></div>`},
+    activ:{title:"Attività",html:`<div class="ac"><div class="a-ic">⛷️</div><div class="a-inf"><h4>Sci Alpino</h4><p>75 km di piste, 90 discese per tutti i livelli. Skipass giornaliero o settimanale alle casse.</p></div></div><div class="ac"><div class="a-ic">🏂</div><div class="a-inf"><h4>Snowboard & Freestyle</h4><p>Snow park dedicato. Lezioni disponibili alla scuola di sci ESF Chamrousse.</p></div></div><div class="ac"><div class="a-ic">🎿</div><div class="a-inf"><h4>Sci di Fondo</h4><p>22 km di piste nordiche accessibili dalla stazione.</p></div></div><div class="ac"><div class="a-ic">🥾</div><div class="a-inf"><h4>Ciaspole</h4><p>Noleggio in stazione. Sentieri segnalati intorno a Chamrousse.</p></div></div><div class="ac"><div class="a-ic">🛷</div><div class="a-inf"><h4>Slittino</h4><p>Pista slittino aperta a tutti. Noleggio slitte in loco.</p></div></div><div class="ac"><div class="a-ic">⛸️</div><div class="a-inf"><h4>Pattinaggio</h4><p>Pista di ghiaccio coperta al Recoin. Noleggio pattini disponibile.</p></div></div>`},
+    infos:{title:"Info Utili",html:`<div class="card"><div class="card-t">Ufficio del Turismo</div><p>Place de Belledonne, 38410 Chamrousse<br>Tel: +33 4 76 89 92 65</p></div><div class="card"><div class="card-t">Meteo & Neve</div><ul><li>Meteo montagna: meteofrance.com</li><li>Innevamento: chamrousse.com</li></ul></div><div class="card"><div class="card-t">Salute</div><ul><li>Centro medico in stazione: chiedere all'OT</li><li>Ospedale universitario di Grenoble: +33 4 76 76 75 75</li></ul></div>`},
+    bars:{title:"Bar & Club",html:`<div class="pc"><h4>Le Snowbird</h4><div class="pd">Bar après-ski emblematico. Atmosfera conviviale, cocktail e musica live alcuni weekend.</div><div class="pm">📍 Chamrousse Recoin · Après-ski dalle 15h</div></div><div class="pc"><h4>Le Yéti Bar</h4><div class="pd">Bar accogliente ai piedi delle piste. Perfetto per scaldarsi con un vin brulé dopo lo sci.</div><div class="pm">📍 Chamrousse Roche-Béranger</div></div><div class="pc"><h4>La Terrasse du Recoin</h4><div class="pd">Bar terrazza con vista panoramica. Ideale per l'après-ski al tramonto.</div><div class="pm">📍 Chamrousse Recoin · 14h–19h</div></div>`},
+    resto:{title:"Ristoranti",html:`<div class="pc"><h4>Le Chamois d'Or</h4><div class="pd">Ristorante tradizionale savoiardo. Fondute, raclette e tartiflette in un autentico ambiente montano.</div><div class="pm">📍 Place du Vernon · Prenotazione consigliata nel weekend</div></div><div class="pc"><h4>La Marmotte</h4><div class="pd">Pizze, grigliate e piatti di montagna. Atmosfera familiare, ottimo rapporto qualità-prezzo.</div><div class="pm">📍 Chamrousse Recoin · Pranzo e cena in stagione</div></div><div class="pc"><h4>Le Recoin Restaurant</h4><div class="pd">Cucina di montagna raffinata. Vista mozzafiato sulle piste.</div><div class="pm">📍 Hôtel Le Recoin · Prenotazione indispensabile</div></div><div class="pc"><h4>Self des Pistes</h4><div class="pd">Self-service pratico ai piedi delle piste. Ideale per il pranzo veloce.</div><div class="pm">📍 Front de Neige Recoin · 11:30–14:30</div></div>`},
+    shop:{title:"Shopping",html:`<div class="pc"><h4>Spar Chamrousse</h4><div class="pd">Supermercato della stazione. Alimentari, bevande, articoli base per lo sci.</div><div class="pm">📍 Centro stazione · 8:30–20:00 in stagione</div></div><div class="pc"><h4>Intersport Chamrousse</h4><div class="pd">Noleggio e vendita attrezzatura sci. Sci, snowboard, scarponi, abbigliamento.</div><div class="pm">📍 Front de Neige · 8:00–19:00 in stagione</div></div><div class="card"><div class="card-t">Souvenir</div><ul><li>Boutique della stazione: souvenir e abbigliamento</li><li>Artigianato locale all'Ufficio del Turismo</li></ul></div>`},
+    urg:{title:"Emergenze",html:`<div class="ec"><div class="ec-num">15</div><div class="ec-info"><div class="ec-n">SAMU</div><div class="ec-d">Emergenze mediche</div></div></div><div class="ec"><div class="ec-num">17</div><div class="ec-info"><div class="ec-n">POLIZIA / GENDARMERIA</div><div class="ec-d">Emergenze polizia</div></div></div><div class="ec"><div class="ec-num">18</div><div class="ec-info"><div class="ec-n">VIGILI DEL FUOCO</div><div class="ec-d">Incendio e soccorso</div></div></div><div class="ec"><div class="ec-num">112</div><div class="ec-info"><div class="ec-n">EMERGENZA EUROPEA</div><div class="ec-d">Da qualsiasi cellulare</div></div></div><div class="card" style="margin-top:6px"><div class="card-t">Soccorso in Montagna</div><ul><li>PGHM Isère: +33 4 76 22 22 22</li><li>Ospedale universitario Grenoble: +33 4 76 76 75 75</li></ul></div>`},
+    checkout:{title:"Check Out",html:`<div class="card"><div class="card-t">Orario di Partenza</div><p>Si prega di lasciare libero l'appartamento <strong>entro le 11:00</strong>.</p></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Biancheria da letto</h4><p>Rimuovere lenzuola e federe. Lasciarle in bagno.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Piatti</h4><p>Lavare i piatti o avviare la lavastoviglie prima di partire.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Rifiuti</h4><p>Svuotare tutti i cestini e portare i rifiuti nei bidoni esterni.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Finestre & Riscaldamento</h4><p>Chiudere tutte le finestre. Ridurre il riscaldamento al minimo.</p></div></div><div class="step"><div class="step-n">5</div><div class="step-c"><h4>Chiavi</h4><p>Restituire le chiavi nella cassetta. Assicurarsi che la porta sia chiusa a chiave.</p></div></div><div class="card"><div class="card-t">Grazie!</div><p>Grazie per il vostro soggiorno! Speriamo di rivedervi presto a Chamrousse ⛷️</p></div>`},
+    contact:{title:"Contatto",html:`<div class="card"><div class="card-t">Il Vostro Host</div><p>Per qualsiasi domanda o necessità, non esitate a contattarci.</p></div><button class="cb" onclick="tel()">📞 Chiama l'Host</button><button class="cb" onclick="sms()">💬 Invia un Messaggio</button><div class="card" style="margin-top:6px"><div class="card-t">Numeri Utili</div><ul><li>Ufficio del Turismo: +33 4 76 89 92 65</li><li>Taxi Grenoble: +33 4 76 54 42 54</li></ul></div>`}
+  }
+},
+es:{
+  cover:{title:"Libro de Bienvenida",sub:"WELCOME BOOK",enter:"DESCUBRIR"},
+  menu:{title:"Guía de Bienvenida",sub:"ALÓJATE, ESQUÍA & DISFRUTA"},
+  labels:{bienvenue:"BIENVENIDA",checkin:"CHECK IN",loc:"UBICACIÓN",wifi:"WIFI",regles:"NORMAS",transport:"TRANSPORTES",equip:"EQUIPAMIENTO",activ:"ACTIVIDADES",infos:"INFO",bars:"BARES & CLUBS",resto:"RESTAURANTES",shop:"COMPRAS",urg:"URGENCIAS",checkout:"CHECK OUT",contact:"CONTACTO"},
+  s:{
+    bienvenue:{title:"Bienvenidos",html:`<div class="card"><div class="card-t">Estimados Huéspedes</div><p>¡Bienvenidos a Chamrousse! Estamos encantados de recibirles en nuestro apartamento en el corazón de esta estación de esquí. Esperamos que su estancia sea inolvidable, ya sea en las pistas nevadas, las rutas con raquetas de nieve o simplemente para recargar energías en este excepcional entorno de montaña.</p></div><div class="card"><div class="card-t">El Apartamento</div><ul><li>Situado en el corazón de la estación de Chamrousse</li><li>Acceso directo a las pistas y telesillas</li><li>Vistas panorámicas de los Alpes</li><li>Capacidad: ver su reserva</li></ul></div>`},
+    checkin:{title:"Check In",html:`<div class="step"><div class="step-n">1</div><div class="step-c"><h4>Hora de Llegada</h4><p>A partir de las 16:00. Salida antes de las 11:00. Llegada tardía posible, contactar al anfitrión.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Caja de Llaves</h4><p>La caja de llaves está en la entrada del edificio. El código se enviará antes de la llegada.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Aparcamiento</h4><p>Aparcamiento cerca de la residencia. Información facilitada con el código de acceso.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Trastero de Esquís</h4><p>Hay un trastero de esquís seguro disponible en la residencia.</p></div></div>`},
+    loc:{title:"Ubicación",html:`<div class="card"><div class="card-t">Dirección</div><p><strong>36 Place du Vernon<br>38410 Chamrousse, Francia</strong></p></div><div class="card"><div class="card-t">Desde Grenoble</div></div><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>En Coche</h4><p>45 minutos desde Grenoble por la D111. Carretera de montaña sinuosa — neumáticos de invierno o cadenas obligatorios.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Desde Lyon (aeropuerto)</h4><p>Aeropuerto Lyon-Saint-Exupéry → Grenoble en autobús lanzadera, luego coche a Chamrousse. Total: ~2 horas.</p></div></div><div class="ti"><div class="t-ic">✈️</div><div class="t-inf"><h4>Desde Ginebra (aeropuerto)</h4><p>Ginebra → Grenoble por A41, luego D111 hacia Chamrousse. Total: ~2h30.</p></div></div>`},
+    wifi:{title:"WiFi",html:`<div class="wifi-card"><div class="wifi-lbl">RED</div><div class="wifi-val">Chamrousse_Home</div></div><div class="wifi-card"><div class="wifi-lbl">CONTRASEÑA</div><div class="wifi-val">A facilitar</div></div><div class="card"><div class="card-t">Consejos</div><ul><li>Mejor conexión en el salón y los dormitorios</li><li>Evitar descargas masivas</li><li>En caso de problemas, reiniciar el router</li></ul></div>`},
+    regles:{title:"Normas",html:`<div class="card"><div class="rule"><div class="r-ico">🚭</div><div class="r-t"><strong>NO FUMADORES</strong><span>Prohibido fumar dentro del apartamento y en los balcones.</span></div></div><div class="rule"><div class="r-ico">🐾</div><div class="r-t"><strong>NO MASCOTAS</strong><span>No se admiten mascotas en el apartamento.</span></div></div><div class="rule"><div class="r-ico">🎉</div><div class="r-t"><strong>NO FIESTAS</strong><span>Las fiestas ruidosas están prohibidas. Respeto a los vecinos obligatorio.</span></div></div><div class="rule"><div class="r-ico">🔇</div><div class="r-t"><strong>SILENCIO 22H–8H</strong><span>Silencio entre las 22:00 y las 8:00.</span></div></div><div class="rule"><div class="r-ico">👟</div><div class="r-t"><strong>CALZADO</strong><span>Retirar botas de esquí y calzado embarrado en la entrada.</span></div></div></div>`},
+    transport:{title:"Transportes",html:`<div class="card"><div class="ti"><div class="t-ic">🚗</div><div class="t-inf"><h4>Coche (Recomendado)</h4><p>Imprescindible en invierno. Neumáticos de invierno o cadenas obligatorios.</p></div></div><div class="ti"><div class="t-ic">🚌</div><div class="t-inf"><h4>Autobús Transisère Línea 6220</h4><p>Grenoble ↔ Chamrousse. Desde la estación de autobuses de Grenoble. Duración: ~1 hora.</p></div></div><div class="ti"><div class="t-ic">🚂</div><div class="t-inf"><h4>Tren + Autobús</h4><p>TGV hasta Grenoble, luego autobús Transisère hasta Chamrousse.</p></div></div><div class="ti"><div class="t-ic">🚕</div><div class="t-inf"><h4>Taxi / VTC</h4><p>Taxis de Grenoble disponibles 24/7. ~60-80€ desde Grenoble.</p></div></div></div>`},
+    equip:{title:"Equipamiento",html:`<div class="card"><div class="card-t">Cocina</div><ul><li>Placa de cocción eléctrica</li><li>Horno / Microondas</li><li>Nevera / Congelador</li><li>Lavavajillas</li><li>Cafetera, hervidor, tostadora</li></ul></div><div class="card"><div class="card-t">Salón y Dormitorios</div><ul><li>Smart TV con Netflix</li><li>WiFi de alta velocidad</li><li>Calefacción central</li><li>Ropa de cama incluida</li><li>Toallas incluidas</li></ul></div><div class="card"><div class="card-t">Esquí</div><ul><li>Trastero de esquís seguro</li><li>Calentador de botas</li><li>Tendedero</li></ul></div>`},
+    activ:{title:"Actividades",html:`<div class="ac"><div class="a-ic">⛷️</div><div class="a-inf"><h4>Esquí Alpino</h4><p>75 km de pistas, 90 descensos para todos los niveles. Forfait de día o semana en taquillas.</p></div></div><div class="ac"><div class="a-ic">🏂</div><div class="a-inf"><h4>Snowboard & Freestyle</h4><p>Snow park dedicado. Clases disponibles en la escuela de esquí ESF Chamrousse.</p></div></div><div class="ac"><div class="a-ic">🎿</div><div class="a-inf"><h4>Esquí de Fondo</h4><p>22 km de pistas nórdicas accesibles desde la estación.</p></div></div><div class="ac"><div class="a-ic">🥾</div><div class="a-inf"><h4>Raquetas de Nieve</h4><p>Alquiler en la estación. Rutas señalizadas alrededor de Chamrousse.</p></div></div><div class="ac"><div class="a-ic">🛷</div><div class="a-inf"><h4>Trineo</h4><p>Pista de trineo abierta a todos. Alquiler de trineos in situ.</p></div></div><div class="ac"><div class="a-ic">⛸️</div><div class="a-inf"><h4>Patinaje sobre Hielo</h4><p>Pista de hielo cubierta en Chamrousse Recoin. Alquiler de patines disponible.</p></div></div>`},
+    infos:{title:"Info Práctica",html:`<div class="card"><div class="card-t">Oficina de Turismo</div><p>Place de Belledonne, 38410 Chamrousse<br>Tel: +33 4 76 89 92 65</p></div><div class="card"><div class="card-t">Tiempo & Nieve</div><ul><li>Tiempo en montaña: meteofrance.com</li><li>Estado del nevado: chamrousse.com</li></ul></div><div class="card"><div class="card-t">Salud</div><ul><li>Centro médico en estación: consultar en OT</li><li>Hospital universitario Grenoble: +33 4 76 76 75 75</li></ul></div>`},
+    bars:{title:"Bares & Clubs",html:`<div class="pc"><h4>Le Snowbird</h4><div class="pd">Bar après-ski emblemático. Ambiente animado, cócteles y música en vivo algunos fines de semana.</div><div class="pm">📍 Chamrousse Recoin · Après-ski desde las 15h</div></div><div class="pc"><h4>Le Yéti Bar</h4><div class="pd">Bar acogedor al pie de las pistas. Perfecto para entrar en calor con vino caliente.</div><div class="pm">📍 Chamrousse Roche-Béranger</div></div><div class="pc"><h4>La Terrasse du Recoin</h4><div class="pd">Bar-terraza con vistas panorámicas. Ideal para el après-ski al atardecer.</div><div class="pm">📍 Chamrousse Recoin · 14h–19h</div></div>`},
+    resto:{title:"Restaurantes",html:`<div class="pc"><h4>Le Chamois d'Or</h4><div class="pd">Restaurante saboyard tradicional. Fondues, raclettes y tartiflettes en un entorno montañoso auténtico.</div><div class="pm">📍 Place du Vernon · Reserva aconsejada el fin de semana</div></div><div class="pc"><h4>La Marmotte</h4><div class="pd">Pizzas, parrilladas y platos de montaña. Ambiente familiar, excelente relación calidad-precio.</div><div class="pm">📍 Chamrousse Recoin · Almuerzo y cena en temporada</div></div><div class="pc"><h4>Le Recoin Restaurant</h4><div class="pd">Cocina de montaña refinada. Vistas impresionantes de las pistas.</div><div class="pm">📍 Hôtel Le Recoin · Reserva imprescindible</div></div><div class="pc"><h4>Self des Pistes</h4><div class="pd">Autoservicio práctico al pie de las pistas.</div><div class="pm">📍 Front de Neige Recoin · 11:30–14:30</div></div>`},
+    shop:{title:"Compras",html:`<div class="pc"><h4>Spar Chamrousse</h4><div class="pd">Supermercado de la estación. Alimentación, bebidas, artículos básicos de esquí.</div><div class="pm">📍 Centro estación · 8:30–20:00 en temporada</div></div><div class="pc"><h4>Intersport Chamrousse</h4><div class="pd">Alquiler y venta de material de esquí. Esquís, snowboards, botas, ropa.</div><div class="pm">📍 Front de Neige · 8:00–19:00 en temporada</div></div><div class="card"><div class="card-t">Recuerdos</div><ul><li>Tienda de la estación: recuerdos y ropa</li><li>Artesanía local en la Oficina de Turismo</li></ul></div>`},
+    urg:{title:"Urgencias",html:`<div class="ec"><div class="ec-num">15</div><div class="ec-info"><div class="ec-n">SAMU</div><div class="ec-d">Urgencias médicas</div></div></div><div class="ec"><div class="ec-num">17</div><div class="ec-info"><div class="ec-n">POLICÍA / GENDARMERÍA</div><div class="ec-d">Urgencias policiales</div></div></div><div class="ec"><div class="ec-num">18</div><div class="ec-info"><div class="ec-n">BOMBEROS</div><div class="ec-d">Incendio y rescate</div></div></div><div class="ec"><div class="ec-num">112</div><div class="ec-info"><div class="ec-n">EMERGENCIA EUROPEA</div><div class="ec-d">Desde cualquier móvil</div></div></div><div class="card" style="margin-top:6px"><div class="card-t">Rescate en Montaña</div><ul><li>PGHM Isère: +33 4 76 22 22 22</li><li>Hospital universitario Grenoble: +33 4 76 76 75 75</li></ul></div>`},
+    checkout:{title:"Check Out",html:`<div class="card"><div class="card-t">Hora de Salida</div><p>Por favor, desocupar el apartamento <strong>antes de las 11:00</strong>.</p></div><div class="step"><div class="step-n">1</div><div class="step-c"><h4>Ropa de Cama</h4><p>Retirar sábanas y fundas de almohada. Dejarlas en el baño.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-c"><h4>Vajilla</h4><p>Fregar los platos o poner el lavavajillas antes de salir.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-c"><h4>Basura</h4><p>Vaciar todas las papeleras y depositar la basura en los contenedores exteriores.</p></div></div><div class="step"><div class="step-n">4</div><div class="step-c"><h4>Ventanas y Calefacción</h4><p>Cerrar todas las ventanas. Reducir la calefacción al mínimo.</p></div></div><div class="step"><div class="step-n">5</div><div class="step-c"><h4>Llaves</h4><p>Devolver las llaves a la caja. Asegurarse de que la puerta está cerrada con llave.</p></div></div><div class="card"><div class="card-t">¡Gracias!</div><p>¡Gracias por su estancia! Esperamos volver a verles pronto en Chamrousse ⛷️</p></div>`},
+    contact:{title:"Contacto",html:`<div class="card"><div class="card-t">Su Anfitrión</div><p>Para cualquier pregunta o necesidad, no duden en contactarnos.</p></div><button class="cb" onclick="tel()">📞 Llamar al Anfitrión</button><button class="cb" onclick="sms()">💬 Enviar un Mensaje</button><div class="card" style="margin-top:6px"><div class="card-t">Números Útiles</div><ul><li>Oficina de Turismo: +33 4 76 89 92 65</li><li>Taxi Grenoble: +33 4 76 54 42 54</li></ul></div>`}
+  }
+}
+};
+
+/* ============================================================
+   MENU DEFINITION
+============================================================ */
+const MENU = [
+  {key:'bienvenue', icon:`<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`},
+  {key:'checkin', icon:`<circle cx="8" cy="15" r="3"/><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>`},
+  {key:'loc', icon:`<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>`},
+  {key:'wifi', icon:`<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>`},
+  {key:'regles', icon:`<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>`},
+  {key:'transport', icon:`<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="M8 19l-2 3"/><path d="M16 19l2 3"/>`},
+  {key:'equip', icon:`<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/>`},
+  {key:'activ', icon:`<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>`},
+  {key:'infos', icon:`<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>`},
+  {key:'bars', icon:`<path d="M8 22l4-4 4 4"/><path d="M16 11l-4 7-4-7"/><line x1="3" y1="3" x2="21" y2="3"/>`},
+  {key:'resto', icon:`<line x1="3" y1="2" x2="3" y2="22"/><path d="M7 2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H7"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>`},
+  {key:'shop', icon:`<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>`},
+  {key:'urg', icon:`<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="10" y1="17" x2="14" y2="17"/>`},
+  {key:'checkout', icon:`<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="12" y1="11" x2="12" y2="17"/>`},
+  {key:'contact', icon:`<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`}
+];
+
+/* ============================================================
+   BUILD MENU GRID
+============================================================ */
+function buildMenu(){
+  const g = document.getElementById('menu-grid');
+  g.innerHTML = MENU.map(m=>`
+    <button class="gi" onclick="openSection('${m.key}')">
+      <div class="gi-ic"><svg viewBox="0 0 24 24">${m.icon}</svg></div>
+      <div class="gi-lb" data-mi="${m.key}">${T[lang].labels[m.key]}</div>
+    </button>`).join('');
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+let pageStack = ['p-cover'];
+
+function showPage(id){
+  const current = pageStack[pageStack.length-1];
+  if(current === id) return;
+  const prev = document.getElementById(current);
+  const next = document.getElementById(id);
+  if(prev) prev.classList.add('prev');
+  if(next){ next.classList.add('active'); next.scrollTop=0; }
+  pageStack.push(id);
+  setTimeout(()=>{ if(prev) prev.classList.remove('active','prev'); },380);
+}
+
+function goBack(){
+  if(pageStack.length<2) return;
+  const current = pageStack.pop();
+  const prev = pageStack[pageStack.length-1];
+  const cEl = document.getElementById(current);
+  const pEl = document.getElementById(prev);
+  if(cEl){ cEl.style.transform='translateX(100%)'; cEl.style.opacity='0'; }
+  if(pEl){ pEl.classList.add('active'); pEl.style.transform=''; pEl.style.opacity=''; }
+  setTimeout(()=>{ if(cEl){ cEl.classList.remove('active'); cEl.style.transform=''; cEl.style.opacity=''; } },380);
+}
+
+function goMenu(){
+  buildMenu();
+  showPage('p-menu');
+}
+
+function openSection(key){
+  currentSection = key;
+  renderSection(key);
+  showPage('p-section');
+}
+
+/* ============================================================
+   SECTION RENDERING
+============================================================ */
+function renderSection(key){
+  const sec = T[lang].s[key];
+  const menuItem = MENU.find(m=>m.key===key);
+  document.getElementById('s-title').textContent = sec.title;
+  document.getElementById('s-icon').innerHTML = `<svg viewBox="0 0 24 24">${menuItem?menuItem.icon:''}</svg>`;
+  document.getElementById('s-body').innerHTML = sec.html + `<div class="footer">CHAMROUSSE · 38410</div>`;
+  updateLangBtns();
+}
+
+/* ============================================================
+   LANGUAGE
+============================================================ */
+function setLang(l){
+  lang = l;
+  document.querySelectorAll('.lb').forEach(b=>{
+    b.classList.toggle('on', b.getAttribute('onclick')==="setLang('"+l+"')");
+  });
+  applyI18n();
+  if(currentSection) renderSection(currentSection);
+  if(pageStack.includes('p-menu')) { buildMenu(); }
+}
+
+function cycleLang(){
+  const idx = allLangs.indexOf(lang);
+  setLang(allLangs[(idx+1)%allLangs.length]);
+}
+
+function applyI18n(){
+  const t = T[lang];
+  // Cover
+  const ct = document.querySelector('[data-i="cover.title"]');
+  const cs = document.querySelector('[data-i="cover.sub"]');
+  const ce = document.querySelector('[data-i="cover.enter"]');
+  if(ct) ct.textContent = t.cover.title;
+  if(cs) cs.textContent = t.cover.sub;
+  if(ce) ce.textContent = t.cover.enter;
+  // Menu hero
+  const mt = document.querySelector('[data-i="menu.title"]');
+  const ms = document.querySelector('[data-i="menu.sub"]');
+  if(mt) mt.textContent = t.menu.title;
+  if(ms) ms.textContent = t.menu.sub;
+  // Menu item labels
+  document.querySelectorAll('[data-mi]').forEach(el=>{
+    const k = el.getAttribute('data-mi');
+    if(t.labels[k]) el.textContent = t.labels[k];
+  });
+  updateLangBtns();
+}
+
+function updateLangBtns(){
+  const fl = flags[lang];
+  const lc = langCodes[lang];
+  const fab = document.getElementById('lang-fab-menu');
+  const sb = document.getElementById('lang-s-btn');
+  if(fab) fab.textContent = fl+' '+lc;
+  if(sb) sb.textContent = fl+' '+lc;
+}
+
+/* ============================================================
+   CONTACT STUBS
+============================================================ */
+function tel(){ window.location.href='tel:+33XXXXXXXXX'; }
+function sms(){ window.location.href='sms:+33XXXXXXXXX'; }
+
+/* ============================================================
+   INIT
+============================================================ */
+buildMenu();
+applyI18n();
+</script>
+</body>
+</html>
